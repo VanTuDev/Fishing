@@ -1,0 +1,18 @@
+{
+  "name": "Fishing Time POS",
+  "short_name": "FISHING",
+  "description": "Hệ thống quản lý hồ câu cá",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#003f87",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

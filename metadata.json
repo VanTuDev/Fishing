@@ -1,0 +1,6 @@
+{
+  "name": "Fishing Pond POS",
+  "description": "Hệ thống quản lý hồ câu và điểm bán hàng (POS) chuyên nghiệp, tối ưu hiển thị ngoài trời và quản lý phiếu câu, hóa đơn, doanh thu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
