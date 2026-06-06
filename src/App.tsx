@@ -527,7 +527,7 @@ export default function App() {
             }`}
           >
             <Icon size={17} />
-            <span>{shortLabel}</span>
+            <span className="hidden min-[375px]:inline">{shortLabel}</span>
             {badge && badge > 0 && (
               <span className="absolute -top-0.5 right-2 bg-emerald-500 text-white text-[8px] font-bold h-3.5 w-3.5 rounded-full flex items-center justify-center">
                 {badge}

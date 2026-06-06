@@ -14,7 +14,9 @@ export default defineConfig(() => {
     server: {
       port: 3000,
       host: '0.0.0.0',
-      hmr: process.env.DISABLE_HMR !== 'true',
+      hmr: process.env.DISABLE_HMR === 'true'
+        ? false
+        : { host: '192.168.1.140', port: 3000, protocol: 'ws' },
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
       // Proxy /api/* -> BE port 5000 (tranh CORS khi dev)
       proxy: {

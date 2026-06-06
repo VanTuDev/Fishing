@@ -311,134 +311,84 @@ export default function TicketCreator({
 
       {/* RETAIL BILL PRINT PREVIEW DIALOG MODAL */}
       {showPrintModal && pendingInvoice && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-          
-          <div className="bg-white rounded-2xl max-w-md w-full border border-slate-100 shadow-2xl flex flex-col max-h-[90vh]">
-            
-            {/* Modal Header */}
-            <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 rounded-t-2xl">
-              <div className="flex items-center gap-2">
-                <Printer size={16} className="text-[#003f87]" />
-                <span className="text-xs font-black text-slate-900 uppercase">Xác nhận đơn & Xem hóa đơn in</span>
-              </div>
-              <button 
-                onClick={() => {
-                  setShowPrintModal(false);
-                  setPendingInvoice(null);
-                }}
-                className="p-1 rounded-lg hover:bg-slate-200 text-slate-400 transition-colors"
-              >
-                <X size={16} />
-              </button>
-            </div>
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-start sm:items-center justify-center overflow-y-auto">
 
-            {/* Modal content containing Printable Thermal Paper mockup screen */}
-            <div className="p-6 overflow-y-auto bg-slate-100">
-              
-              <div className="text-center text-[10px] text-slate-400 font-bold mb-3 uppercase tracking-wider">
-                📄 Bản Phác Thảo In Nhiệt K80 (Thermal Receipt Draft)
-              </div>
+          <div className="bg-white rounded-b-2xl sm:rounded-2xl max-w-sm w-full border border-slate-100 shadow-2xl flex flex-col max-h-screen sm:max-h-[90vh]">
 
-              {/* Printable Wrapper Block — preview only, in thực sẽ dùng cửa sổ riêng */}
-              <div
-                className="bg-white p-6 rounded shadow-sm text-black font-mono text-xs text-left border border-slate-300"
-                style={{ fontFamily: 'monospace, "Courier New"' }}
-              >
-
-                <div className="text-center space-y-1 pb-4 border-b border-dashed border-slate-400">
-                  <h3 className="text-base font-black tracking-tight" style={{ fontWeight: 'bold' }}>HỒ CÂU FISHING TIME</h3>
-                  <p className="text-[10px] font-light">Thanh Toán Trước Vào Hồ</p>
-                  <p className="text-[9px] font-light">Hotline hỗ trợ: <span className="font-bold underline">0399604816</span></p>
-                </div>
-
-                <div className="py-4 space-y-2 text-[11px] border-b border-dashed border-slate-400">
-                  <div className="flex justify-between">
-                    <span>MÃ SỐ ĐƠN:</span>
-                    <span className="font-bold">#{pendingInvoice.id}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>NGÀY LẬP:</span>
-                    <span>{pendingInvoice.startsAt.split(' - ')[1]}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>GIỜ LẬP:</span>
-                    <span>{pendingInvoice.startsAt.split(' - ')[0]}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>TRẠNG THÁI:</span>
-                    <span className="font-bold uppercase bg-neutral-100 px-1 text-[10px]">ĐÃ THU TIỀN</span>
-                  </div>
-                </div>
-
-                <div className="py-4 space-y-2 text-[11px] border-b border-dashed border-slate-400">
-                  <div className="flex justify-between">
-                    <span>TÊN CẦN THỦ:</span>
-                    <span className="font-bold uppercase">{pendingInvoice.customerName}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>SỐ ĐIỆN THOẠI:</span>
-                    <span>{pendingInvoice.customerPhone}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>GÓI ĐĂNG KÝ:</span>
-                    <span className="font-bold">{pendingInvoice.packageName} ({pendingInvoice.packageCode})</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>THỜI LƯỢNG:</span>
-                    <span>{pendingInvoice.duration} GIỜ</span>
-                  </div>
-                </div>
-
-                <div className="py-4 space-y-1.5 text-[11px] border-b border-dashed border-slate-400">
-                  <div className="flex justify-between text-slate-600 font-bold">
-                    <span>BẮT ĐẦU:</span>
-                    <span>{pendingInvoice.startsAt}</span>
-                  </div>
-                  <div className="flex justify-between text-slate-800 font-extrabold text-[#003f87]">
-                    <span>KẾT THÚC:</span>
-                    <span>{pendingInvoice.endsAt}</span>
-                  </div>
-                </div>
-
-                <div className="pt-4 pb-2 text-center space-y-2">
-                  <div className="flex justify-between items-baseline text-xs">
-                    <span className="font-bold">TỔNG TIỀN ĐÃ THU:</span>
-                    <span className="text-sm font-bold text-[#003f87]">{formatMoney(pendingInvoice.totalAmount)} đ</span>
-                  </div>
-                  <p className="text-[9px] text-slate-500 italic font-light pt-2 text-center leading-normal">
-                    Xin cảm ơn và chúc quý cần thủ một ngày giật cá thành công rực rỡ!
-                  </p>
-                  <p className="text-[9px] font-bold text-slate-600 border-t border-slate-200 pt-2 block">
-                    Đường dây hỗ trợ khẩn cấp: 0399604816
-                  </p>
-                </div>
-
-              </div>
-
-            </div>
-
-            {/* Modal Bottom Actions */}
-            <div className="p-4 border-t border-slate-100 flex gap-3 bg-slate-50 rounded-b-2xl">
+            {/* Modal Header — title + action buttons always visible */}
+            <div className="px-3 py-2 border-b border-slate-100 flex items-center gap-2 bg-slate-50 rounded-t-2xl shrink-0">
+              {/* Close / back */}
               <button
                 type="button"
-                onClick={() => {
-                  setShowPrintModal(false);
-                  setPendingInvoice(null);
-                }}
-                className="flex-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold py-2.5 rounded-xl text-xs transition-colors"
+                onClick={() => { setShowPrintModal(false); setPendingInvoice(null); }}
+                className="flex items-center justify-center gap-1 px-2 py-1.5 bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 font-bold rounded-lg text-[11px] transition-colors shrink-0"
+                title="Quay lại sửa"
               >
-                Quay Lại Sửa
+                <X size={14} />
+                <span className="[.pos-xs_&]:hidden" style={{ display: 'var(--label-display, inline)' }}>Sửa</span>
               </button>
 
+              {/* Title — fills remaining space */}
+              <div className="flex items-center gap-1 flex-1 min-w-0">
+                <Printer size={13} className="text-[#003f87] shrink-0" />
+                <span className="text-[10px] font-black text-slate-800 uppercase tracking-wide truncate">XÁC NHẬN ĐƠN & XEM HÓA ĐƠN IN</span>
+              </div>
+
+              {/* Print button */}
               <button
                 type="button"
                 onClick={handleConfirmAndPrint}
                 disabled={printing}
-                className="flex-1 bg-[#003f87] hover:bg-[#002f66] disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-98 transition-opacity"
+                className="flex items-center justify-center gap-1 px-2 py-1.5 bg-[#003f87] hover:bg-[#002f66] disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold rounded-lg text-[11px] flex-shrink-0 shadow-sm active:scale-95 transition-all"
+                title="In & Vào Hồ"
               >
                 <Printer size={14} />
-                <span>{printing ? 'Đang in...' : 'Xác Nhận In & Vào Hồ'}</span>
+                {/* On screens ≥375px show label; narrower → icon only */}
+                <span className="hidden min-[375px]:inline whitespace-nowrap">
+                  {printing ? 'Đang in...' : 'In & Vào Hồ'}
+                </span>
               </button>
+            </div>
+
+            {/* Thermal receipt preview — scrollable */}
+            <div className="px-3 py-2 overflow-y-auto bg-slate-100 flex-1">
+              <div
+                className="bg-white px-3 py-2 rounded shadow-sm text-black font-mono text-[10px] text-left border border-slate-300"
+                style={{ fontFamily: 'monospace, "Courier New"' }}
+              >
+                <div className="text-center pb-2 border-b border-dashed border-slate-400">
+                  <p className="text-[12px] font-black">HỒ CÂU FISHING TIME</p>
+                  <p className="text-[9px]">Thanh Toán Trước Vào Hồ</p>
+                  <p className="text-[9px]">Hotline: <span className="font-bold underline">0399604816</span></p>
+                </div>
+
+                <div className="py-2 space-y-1 border-b border-dashed border-slate-400">
+                  <div className="flex justify-between"><span>MÃ ĐƠN:</span><span className="font-bold">#{pendingInvoice.id}</span></div>
+                  <div className="flex justify-between"><span>NGÀY:</span><span>{pendingInvoice.startsAt.split(' - ')[1]}</span></div>
+                  <div className="flex justify-between"><span>GIỜ:</span><span>{pendingInvoice.startsAt.split(' - ')[0]}</span></div>
+                  <div className="flex justify-between"><span>T.THÁI:</span><span className="font-bold bg-neutral-100 px-1">ĐÃ THU TIỀN</span></div>
+                </div>
+
+                <div className="py-2 space-y-1 border-b border-dashed border-slate-400">
+                  <div className="flex justify-between"><span>KHÁCH:</span><span className="font-bold uppercase">{pendingInvoice.customerName}</span></div>
+                  <div className="flex justify-between"><span>GÓI:</span><span className="font-bold">{pendingInvoice.packageCode} – {pendingInvoice.duration}h</span></div>
+                </div>
+
+                <div className="py-2 space-y-1 border-b border-dashed border-slate-400">
+                  <div className="flex justify-between"><span>BĐ:</span><span className="font-bold">{pendingInvoice.startsAt}</span></div>
+                  <div className="flex justify-between"><span>KT:</span><span className="font-bold text-[#003f87]">{pendingInvoice.endsAt}</span></div>
+                </div>
+
+                <div className="pt-2 space-y-1">
+                  <div className="flex justify-between font-bold text-[11px]">
+                    <span>TỔNG TIỀN:</span>
+                    <span className="text-[#003f87]">{formatMoney(pendingInvoice.totalAmount)}</span>
+                  </div>
+                  <p className="text-[8px] text-slate-500 italic text-center pt-1">
+                    Chúc quý cần thủ giật cá thành công!
+                  </p>
+                </div>
+              </div>
             </div>
 
           </div>
